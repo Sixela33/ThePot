@@ -1,0 +1,45 @@
+type DividendsClaimed @entity(immutable: true) {
+  id: Bytes!
+  account: Bytes! # address
+  amount: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
+
+type KeyBought @entity(immutable: true) {
+  id: Bytes!
+  roundIndex: BigInt! # uint256
+  investor: Bytes! # address
+  amount: BigInt! # uint256
+  newPrice: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
+
+type RoundFinalized @entity(immutable: true) {
+  id: Bytes!
+  roundIndex: BigInt! # uint256
+  winner: Bytes! # address
+  pot: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
+
+type RoundStarted @entity(immutable: true) {
+  id: Bytes!
+  roundIndex: BigInt! # uint256
+  pot: BigInt! # uint256
+  startTime: BigInt! # uint256
+  endTime: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
+
+type ReferalAttributed @entity(immutable: true) {
+  id: Bytes!
+  referrer: Bytes! # address
+  player: Bytes! # address
+  amount: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
